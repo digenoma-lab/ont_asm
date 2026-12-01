@@ -178,7 +178,7 @@ process YAK_QV {
     tag "$meta.id"
     container 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/dc/dc0349f7b2bdd3d35e237ea545cb2523a91791cfa1246f4ac18c71aed303f2ab/data'
     cpus 8
-    memory '32 GB'
+    memory '64 GB'
     publishDir { "${params.outdir}/${meta.id}/qc" }, mode: 'copy'
     input:
     tuple val(meta), path(primary), path(hap1), path(hap2), path(yakdb)
@@ -249,7 +249,7 @@ process NUCFLAG {
     tag "$meta.id"
     container 'https://depot.galaxyproject.org/singularity/nucflag:1.0.2--pyhdfd78af_0'
     cpus 8
-    memory '32 GB'
+    memory '64 GB'
     publishDir { "${params.outdir}/${meta.id}/nucflag" }, mode: 'copy'
     input:
     tuple val(meta), path(assembly), path(fai), path(bam), path(bai)
